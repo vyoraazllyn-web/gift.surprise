@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#eaf6ff">
+  <title>Little Universe of Seno &amp; Nonik ♡</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&family=Caveat:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="grain"></div>
+
+  <div class="cloud-layer" aria-hidden="true">
+    <span class="cloud c1"></span>
+    <span class="cloud c2"></span>
+    <span class="cloud c3"></span>
+  </div>
+
+  <div class="starfield" aria-hidden="true">
+    <span class="star s1">✦</span><span class="star s2">✧</span><span class="star s3">✦</span>
+    <span class="star s4">♡</span><span class="star s5">✦</span><span class="star s6">✧</span>
+    <span class="star s7">✦</span><span class="star s8">♡</span><span class="star s9">✧</span>
+    <span class="star s10">✦</span>
+  </div>
+
+  <!-- GATE + MISI + KADO -->
+  <div class="gate-overlay" id="welcomeGate" aria-hidden="false">
+    <div class="gate-card">
+      <div class="gate-step" data-step="0">
+        <div class="gate-ribbon">♡</div>
+        <p class="eyebrow">a little something for you</p>
+        <h2>Hi, bestie!<br><em>you're invited.</em></h2>
+        <p class="gate-copy">Halaman ini dibuat khusus buat kalian berdua. Tapi sebelum masuk, ada misi kecil dulu ya ✿</p>
+        <button class="gate-btn" data-next="1">
+          <span>start the little journey</span> <span class="gate-arrow">↗</span>
+        </button>
+      </div>
+
+      <div class="gate-step" data-step="1" hidden>
+        <p class="eyebrow">misi 1 dari 3</p>
+        <h2>Kenalan dulu<br><em>sama si beruang.</em></h2>
+        <p class="gate-copy">Klik stiker beruang lucu di bawah ini buat lanjut ya!</p>
+        <button class="bear-sticker" id="bearSticker" aria-label="Klik beruang">
+          <span class="bear-face">ʕ•ᴥ•ʔ</span>
+          <span class="bear-sparkle">♡</span>
+        </button>
+        <p class="gate-hint" id="bearHint">tap the bear ✿</p>
+      </div>
+
+      <div class="gate-step" data-step="2" hidden>
+        <p class="eyebrow">misi 2 dari 3</p>
+        <h2>Pilih satu<br><em>love favoritmu.</em></h2>
+        <p class="gate-copy">Nggak ada jawaban salah, pilih yang paling kamu suka ♡</p>
+        <div class="love-picker">
+          <button class="love-choice" data-love="pink">💗</button>
+          <button class="love-choice" data-love="sparkle">💖</button>
+          <button class="love-choice" data-love="bow">🎀</button>
+        </div>
+        <p class="gate-hint" id="loveHint">pilih salah satu ✦</p>
+      </div>
+
+      <div class="gate-step" data-step="3" hidden>
+        <p class="eyebrow">misi 3 dari 3</p>
+        <h2>Tulis satu<br><em>kata manis.</em></h2>
+        <p class="gate-copy">Ketik kata yang bikin kamu senyum hari ini (bebas apa aja) ✿</p>
+        <input class="gate-input" id="sweetInput" type="text" maxlength="24" placeholder="contoh: bahagia" autocomplete="off">
+        <button class="gate-btn" id="sweetSubmit" disabled>
+          <span>lanjut ke surprise</span> <span class="gate-arrow">↗</span>
+        </button>
+        <p class="gate-hint" id="sweetHint">tulis dulu ya, baru tombolnya nyala ♡</p>
+      </div>
+
+      <div class="gate-step gift-step" data-step="4" hidden>
+        <p class="eyebrow">misi selesai — satu lagi!</p>
+        <h2>Ada kado<br><em>buat kamu!</em></h2>
+        <div class="gift-scene">
+          <div class="gift-confetti" id="giftConfetti"></div>
+          <div class="gift-burst" id="giftBurst"></div>
+          <button class="gift-box" id="giftBox" aria-label="Buka kado">
+            <span class="gift-lid"></span>
+            <span class="gift-body">
+              <span class="gift-ribbon-v"></span>
+              <span class="gift-ribbon-h"></span>
+              <span class="gift-bow">🎀</span>
+            </span>
+            <span class="gift-glow"></span>
+          </button>
+        </div>
+        <p class="gate-copy" id="giftCopy">Klik kadonya buat buka surprise-nya ♡</p>
+        <p class="gate-hint" id="giftHint">tap the gift ✿</p>
+      </div>
+
+      <div class="gate-step" data-step="5" hidden>
+        <div class="gate-ribbon">✦</div>
+        <p class="eyebrow">surprise unlocked!</p>
+        <h2>Yeay!<br><em>kamu berhasil.</em></h2>
+        <p class="gate-copy" id="finalGateCopy">Pintunya udah kebuka. Selamat masuk ke little universe kalian ♡</p>
+        <button class="gate-btn" id="gateEnter">
+          <span>open your little universe</span> <span class="gate-arrow">↗</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <header class="topbar">
+    <a class="brand" href="#home">little<span>♡</span>universe</a>
+    <nav><a href="#intro">intro</a><a href="#seno">seno</a><a href="#nonik">nonik</a><a href="#thanks">thanks</a></nav>
+    <button class="music-btn" id="musicBtn" aria-label="Putar atau hentikan musik">♫ <span>sound on</span></button>
+  </header>
+
+  <main id="home">
+    <!-- INTRO -->
+    <section class="story-section intro-section" id="intro">
+      <p class="intro-kicker reveal-line">♡ a little something for you ♡</p>
+
+      <div class="intro-stack reveal-scale">
+        <div class="intro-photo intro-photo-top">
+          <img src="assets/seno.webp" alt="Seno dan Nonik dengan kue">
+        </div>
+        <div class="intro-photo intro-photo-bottom">
+          <img src="assets/nonik.webp" alt="Seno dan Nonik duduk berdua">
+          <span class="polaroid-caption">our little moment ✦</span>
+        </div>
+      </div>
+
+      <h2 class="story-title reveal-line" style="--d:.4s">Today Is All About You</h2>
+      <p class="today-date reveal-line" style="--d:.45s" id="todayDate"></p>
+
+      <div class="scroll-hint reveal-line" style="--d:.5s">
+        <span>scroll down</span>
+        <span class="scroll-arrow">↓</span>
+      </div>
+    </section>
+
+    <!-- SENO -->
+    <section class="story-section seno-section" id="seno">
+      <p class="section-tag reveal-line">01 / the lovely one</p>
+      <h2 class="person-title reveal-line" style="--d:.1s">About <em>Seno</em> ♡</h2>
+
+      <div class="mini-card reveal-scale" style="--d:.15s">
+        <div class="mini-card-head">
+          <img class="mini-avatar" src="assets/seno-1.webp" alt="Seno">
+          <div class="mini-card-meta">
+            <span class="mini-card-name">Seno</span>
+            <span class="mini-card-role">the handsome one</span>
+          </div>
+        </div>
+
+        <button class="mini-note" data-note="seno">
+          <span class="mini-note-icon">📓</span>
+          <span class="mini-note-label">catatan kecil buat Seno</span>
+          <span class="mini-note-arrow">▾</span>
+        </button>
+        <div class="mini-note-text" id="noteSeno"></div>
+
+        <button class="mini-envelope" data-gift="seno">
+          <span class="env-icon">💌</span>
+          <span class="env-text">buka pesan manis</span>
+        </button>
+        <div class="mini-gift-result" id="giftSenoResult"></div>
+
+        <button class="love-tap" data-love-tap="seno">tap buat kirim love 💗</button>
+      </div>
+
+      <div class="song-player reveal-scale" style="--d:.2s">
+        <div class="player-disc"><span class="disc-label">♫</span></div>
+        <div class="player-info">
+          <p class="player-track">Seno's song</p>
+          <p class="player-artist">special for Seno</p>
+          <div class="player-controls">
+            <button class="track-btn active" data-person="seno" data-track="0">♫ play</button>
+            <input class="volume-slider" type="range" min="0" max="1" step="0.05" value="0.55" data-person="seno" aria-label="Volume Seno">
+          </div>
+        </div>
+        <button class="player-play" data-person="seno">▶</button>
+      </div>
+
+      <button class="person-reveal-card reveal-scale" style="--d:.3s" data-person="seno">
+        <span class="reveal-emoji">🌙</span>
+        <span class="reveal-name">Seno</span>
+        <span class="reveal-sub">tap to open scrapbook</span>
+        <span class="reveal-arrow">↗</span>
+      </button>
+
+      <p class="person-quote reveal-line" style="--d:.4s">"MAKASI YAH UDAH MAU JADI TEMEN YORA, I LOVE YOU!."</p>
+    </section>
+
+    <div class="chapter-divider reveal-line">
+      <span class="divider-line"></span>
+      <span class="divider-emoji">✿</span>
+      <span class="divider-text">next: kenalan sama Nonik yuk ♡</span>
+      <span class="divider-emoji">✿</span>
+      <span class="divider-line"></span>
+    </div>
+
+    <!-- NONIK -->
+    <section class="story-section nonik-section" id="nonik">
+      <p class="section-tag reveal-line">02 / the lovely one</p>
+      <h2 class="person-title reveal-line" style="--d:.1s">About <em>Nonik</em> ♡</h2>
+
+      <div class="mini-card reveal-scale" style="--d:.15s">
+        <div class="mini-card-head">
+          <img class="mini-avatar" src="assets/nonik-1.webp" alt="Nonik">
+          <div class="mini-card-meta">
+            <span class="mini-card-name">Nonik</span>
+            <span class="mini-card-role">the lovely one</span>
+          </div>
+        </div>
+
+        <button class="mini-note" data-note="nonik">
+          <span class="mini-note-icon">📓</span>
+          <span class="mini-note-label">catatan kecil buat Nonik</span>
+          <span class="mini-note-arrow">▾</span>
+        </button>
+        <div class="mini-note-text" id="noteNonik"></div>
+
+        <button class="mini-envelope" data-gift="nonik">
+          <span class="env-icon">💌</span>
+          <span class="env-text">buka pesan manis</span>
+        </button>
+        <div class="mini-gift-result" id="giftNonikResult"></div>
+
+        <button class="love-tap" data-love-tap="nonik">tap buat kirim love 💗</button>
+      </div>
+
+      <div class="song-player reveal-scale" style="--d:.2s">
+        <div class="player-disc"><span class="disc-label">♫</span></div>
+        <div class="player-info">
+          <p class="player-track">Nonik's song</p>
+          <p class="player-artist">special for Nonik</p>
+          <div class="player-controls">
+            <button class="track-btn active" data-person="nonik" data-track="0">♫ play</button>
+            <input class="volume-slider" type="range" min="0" max="1" step="0.05" value="0.55" data-person="nonik" aria-label="Volume Nonik">
+          </div>
+        </div>
+        <button class="player-play" data-person="nonik">▶</button>
+      </div>
+
+      <button class="person-reveal-card reveal-scale" style="--d:.3s" data-person="nonik">
+        <span class="reveal-emoji">🌷</span>
+        <span class="reveal-name">Nonik</span>
+        <span class="reveal-sub">tap to open scrapbook</span>
+        <span class="reveal-arrow">↗</span>
+      </button>
+
+      <p class="person-quote reveal-line" style="--d:.4s">"MAKASI YAH UDAH MAU JADI TEMEN YORA, I LOVE YOU!"</p>
+    </section>
+
+    <div class="chapter-divider reveal-line">
+      <span class="divider-line"></span>
+      <span class="divider-emoji">✦</span>
+      <span class="divider-text">satu lagi sebelum pulang...</span>
+      <span class="divider-emoji">✦</span>
+      <span class="divider-line"></span>
+    </div>
+
+    <!-- THANKS -->
+    <section class="story-section thanks-section" id="thanks">
+      <p class="section-tag reveal-line">03 / the ending</p>
+      <h2 class="thanks-title reveal-line" style="--d:.1s">Sekian<br><em>terima kasih.</em></h2>
+      <p class="thanks-copy reveal-line" style="--d:.2s">Makasih udah hadir dikehidupan yora yang menyenangkan ini. Semoga halaman kecil ini bisa bikin kamu senyum hari ini ♡</p>
+
+      <button class="yora-btn reveal-scale" style="--d:.3s" id="yoraBtn">
+        <span class="yora-sparkle">✦</span>
+        <span class="yora-text">dari Yora imut ♡</span>
+        <span class="yora-arrow">↗</span>
+      </button>
+    </section>
+  </main>
+
+  <footer>made with <span>♥</span> and a little bit of chaos · 2026</footer>
+
+  <!-- ===== MODAL SCRAPBOOK 3 HALAMAN ===== -->
+  <div class="modal-backdrop" id="personModal" aria-hidden="true">
+    <div class="book-stage">
+      <div class="book" id="scrapbook">
+        <div class="book-cover" id="bookCover">
+          <span class="cover-tape"></span>
+          <span class="cover-sticker">♡</span>
+          <span class="cover-title" id="coverTitle">Seno</span>
+          <span class="cover-sub">little scrapbook</span>
+          <button class="cover-open-btn" id="coverOpenBtn">buka buku ✦</button>
+        </div>
+
+        <div class="book-pages">
+          <!-- HALAMAN 1: FOTO UTAMA SAJA -->
+          <div class="page page-left page-slide" data-page="0">
+            <span class="washi washi-top"></span>
+            <span class="washi washi-side"></span>
+            <img class="sb-photo sb-photo-main" id="sbPhotoMain" src="" alt="">
+            <span class="sb-sticker sb-sticker-1">✦</span>
+            <span class="sb-sticker sb-sticker-2">♡</span>
+            <span class="sb-sticker sb-sticker-3">🌸</span>
+            <span class="sb-tape-caption" id="sbPhotoCaption">our little moment</span>
+          </div>
+
+          <!-- HALAMAN 2: FOTO KEDUA + KATA-KATA MANIS -->
+          <div class="page page-right page-slide page-photo-note" data-page="1">
+            <span class="sb-paperclip">📎</span>
+            <div class="page2-layout">
+              <div class="page2-photo-wrap">
+                <img class="sb-photo sb-photo-page2" id="sbPhotoPage2" src="" alt="">
+                <span class="sb-sticker sb-sticker-3">🎀</span>
+              </div>
+              <div class="page2-copy">
+                <p class="eyebrow" id="modalEyebrow">a little introduction</p>
+                <h2 id="modalName">Name ♡</h2>
+                <p class="sb-desc" id="modalDescription"></p>
+                <div class="modal-tag" id="modalTag"></div>
+                <div class="sb-doodle">~ with love ~</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- HALAMAN 3: PESAN + SURPRISE -->
+          <div class="page page-extra page-slide" data-page="2">
+            <p class="eyebrow">one more thing...</p>
+            <h2 class="page3-title" id="page3Title">buat kamu ♡</h2>
+            <p class="sb-desc" id="page3Desc"></p>
+            <div class="page3-note" id="page3Note"></div>
+            <button class="primary-btn modal-surprise" id="modalSurprise">give me a surprise ♡</button>
+            <span class="sb-sticker sb-right-sticker">✨</span>
+          </div>
+        </div>
+
+        <div class="page-nav">
+          <button class="page-arrow" id="pagePrev" aria-label="Halaman sebelumnya">‹</button>
+          <span class="page-dots" id="pageDots"></span>
+          <button class="page-arrow" id="pageNext" aria-label="Halaman berikutnya">›</button>
+        </div>
+      </div>
+
+      <button class="close-modal" id="closeBookBtn" aria-label="Tutup">×</button>
+      <button class="book-back-btn" id="bookBackBtn">↺ balik sampul</button>
+    </div>
+  </div>
+
+  <!-- POPUP YORA -->
+  <div class="yora-overlay" id="yoraOverlay" aria-hidden="true">
+    <div class="yora-card">
+      <div class="yora-card-stamp">♡</div>
+      <p class="eyebrow">with lots of love</p>
+      <h2>Sekian<br><em>terima kasih!</em></h2>
+      <p>Makasih udah buka halaman kecil ini. Semoga harimu manis terus ya ♡</p>
+      <p>Makasih juga udah mau jadi teman yora ga nyangka bakal akrab banget. thanks ♡</p>
+      <p> aku lope banget sm kalian ♡</p>
+      <div class="yora-sign">— dari <span>Yora imut</span> 🐻</div>
+      <button class="gate-btn" id="yoraClose" style="margin-top:22px">
+        <span>tutup</span> <span class="gate-arrow">↗</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- BOO -->
+  <div class="boo-overlay" id="booOverlay" aria-hidden="true">
+    <div class="boo-content"><div class="boo-face">ʕ •ᴥ•ʔ</div><p>GOTCHA!!</p><span>hehe, jangan kaget ya ♡</span><button id="booClose">okay i'm fine 😭</button></div>
+  </div>
+
+  <audio id="introMusic" loop preload="auto">
+    <source src="assets/intro.mp3" type="audio/mpeg">
+  </audio>
+  <audio id="senoMusic" loop preload="auto">
+    <source src="assets/laguseno.mp3" type="audio/mpeg">
+  </audio>
+  <audio id="nonikMusic" loop preload="auto">
+    <source src="assets/lagunonik.mp3" type="audio/mpeg">
+  </audio>
+
+  <script src="script.js"></script>
+</body>
+</html>
